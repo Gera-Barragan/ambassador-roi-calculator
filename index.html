@@ -182,7 +182,7 @@
                     <div class="result-item" style="background: #F8F0F5; border-radius: 10px; padding: 16px; margin-top: 8px;"><div class="result-label">&#128161; Summary</div><div id="fw_summary" style="font-size: 14px; color: #1B3A5C; line-height: 1.6; margin-top: 8px;"></div></div>
                 </div>
             </div>
-            <div class="formula-section"><div class="formula-card"><h3>&#128208; Formula Reference</h3><code>Required Revenue = Cost x (1 + ROI%)</code><code>BKNs Needed = (Revenue x 75%) / BKN Value</code><code>Points Needed = (Revenue x 25%) / $0.055</code><code>Total Points = Points Needed + (BKNs Needed x 1,000)</code></div></div>
+            <div class="formula-section"><div class="formula-card"><h3>&#128208; Formula Reference</h3><code>Required Revenue = Cost x (1 + ROI%)</code><code>BKNs Needed = (Revenue x 75%) / BKN Value</code><code>Points Needed = (Revenue x 25%) / $0.055</code><code>Total Points = Points Needed + (BKNs Needed x <span id="formulaBonus">1,000</span>)</code></div></div>
         </div>
 
         <!-- CHALLENGES TAB -->
@@ -331,9 +331,9 @@
 
         // Model configuration
         var currentModel = 1;
-        function getBonusPerBkn() { return currentModel === 1 ? 1000 : 4000; }
+        function getBonusPerBkn() { if (currentModel === 1) return 1000; if (currentModel === 4) return 3000; return 4000; }
         function roundBkns(val) {
-            if (currentModel === 1) return Math.ceil(val);
+            if (currentModel === 1 || currentModel === 4) return Math.ceil(val);
             if (currentModel === 2) return Math.round(val);
             return val; // Model 3: no rounding
         }
@@ -394,11 +394,12 @@
         }
 
         function toggleModel() {
-            currentModel = currentModel === 1 ? 2 : (currentModel === 2 ? 3 : 1);
-            var labels = {1: 'Switch Model', 2: 'Model 2', 3: 'Model 3'};
-            var bonus = {1: '1,000', 2: '4,000', 3: '4,000'};
+            currentModel = currentModel === 1 ? 2 : (currentModel === 2 ? 3 : (currentModel === 3 ? 4 : 1));
+            var labels = {1: 'Switch Model', 2: 'Model 2', 3: 'Model 3', 4: 'Model 4'};
+            var bonus = {1: '1,000', 2: '4,000', 3: '4,000', 4: '3,000'};
             document.getElementById('switchLabel').textContent = labels[currentModel];
             document.getElementById('footerBonus').textContent = bonus[currentModel];
+            document.getElementById('formulaBonus').textContent = bonus[currentModel];
 
             // Show/hide Model 3 elements
             var m3Groups = document.querySelectorAll('.m3-market-group, .m3-roi-group');
